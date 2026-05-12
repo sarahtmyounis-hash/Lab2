@@ -5,6 +5,13 @@ public class  User implements Comparable<User> {
     private String username;
     private String password;
 
+   //we added these for lab3
+    private int failedAttempts=0;
+    private boolean blocked=false;
+    private long blockedAt;
+
+    
+
     public User(String username, String password) throws Exception {
 
 
@@ -66,4 +73,31 @@ public class  User implements Comparable<User> {
 
 
 
+   public void incrementFailedAttempts()
+    {
+        this.failedAttempts++;
+    }
+   public void resetFailedAttempts(){
+        this.failedAttempts=0;
+    }
+
+    public void block()
+    {
+        this.blocked=true;
+    }
+    public void unblock()
+    {
+        this.blocked=false;
+    }
+    public boolean isBlocked()
+    {
+        return this.blocked;
+
+    }
+
+
+    public int getFailedAttempts()
+    {
+        return this.failedAttempts;
+    }
 }

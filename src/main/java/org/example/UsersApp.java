@@ -1,24 +1,49 @@
 package org.example;
 
 import org.example.model.User;
+import org.example.controller.LoginController;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Collections;
 import java.util.Scanner;
 import javafx.stage.Stage;
 import javafx.application.Application;
-
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import org.example.controller.LoginController;
+
 
 public class UsersApp extends Application {
+
+    //parameters for maximum number of failed attempts, and block time
+    private int maxAttempts;
+    private int blockTime;
+
+
+
+
+
 
 
     @Override
     public void start(Stage stage) throws Exception {
-        
+
+
+
+        List<String> args = getParameters().getRaw();
+
+        if (args.size() != 2) {
+            System.out.println("Usage: n t");
+            System.exit(1);
+        }
+
+        maxAttempts = Integer.parseInt(args.get(0));
+        blockTime = Integer.parseInt(args.get(1));
+
+
+
+
 
         //A list to store valid users ( object is email+password)
         ArrayList<User> users = new ArrayList<User>();
@@ -76,7 +101,8 @@ public class UsersApp extends Application {
         LoginController controller = loader.getController();
 
         controller.setUsers(users);
-
+        //setting the values of maxAttempts and blocktime for the LoginController
+        controller.setLoginSettings(maxAttempts, blockTime);
 
         stage.setTitle("Login");
         stage.setScene(loginScene);
